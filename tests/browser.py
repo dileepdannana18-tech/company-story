@@ -28,4 +28,16 @@ with sync_playwright() as p:
   page.wait_for_selector('h1' if 'company' in obj else 'text=Unable to display')
   assert page.evaluate('document.body.scrollWidth<=innerWidth')
   page.unroute('**/filings.json')
+ # A broken row must remain auditable without hiding the valid company.
+ mixed=json.load(open('data/filings.json'))
+ mixed['filings'].insert(0,None)
+ page.route('**/filings.json',lambda route:route.fulfill(json=mixed))
+ page.goto(url)
+ page.wait_for_selector('#bars button')
+ assert 'Check the flagged revenue' in page.inner_text('#detail')
+ page.locator('#bars button').nth(5).click()
+ assert 'No prior-year accounts' in page.inner_text('#detail')
+ page.locator('#checks a[href="#r0"]').click()
+ page.wait_for_selector('#r0[open]')
+ assert page.inner_text('#r0 pre')=='null'
  assert not errors,errors
