@@ -19,7 +19,7 @@ function describe(r,a){
 }
 function render(data){
  const {rows,issues,years,directors}=analyse(data)
- const ref=i=>`<a class="ref" href="#r${i}">${esc(data.filings[i].id)} ↗</a>`
+ const ref=i=>`<a class="ref" href="#r${i}">${esc(data.filings[i]?.id || ('Row '+(i+1)))} ↗</a>`
  const filed=years.filter(t=>t.a),latest=filed.at(-1),a=latest?.a,inc=rows.find(r=>r.form==='Incorporation')
  const firstGain=filed.find(t=>t.a.net>0),lastLoss=filed.filter(t=>t.a.net<0).at(-1)
  const summary=[firstGain?'First reported profit in FY '+fy(firstGain.y)+'.':'',lastLoss?'The latest reported loss was '+cash(-lastLoss.a.net)+' in FY '+fy(lastLoss.y)+'.':'',a?'By FY '+fy(latest.y)+', revenue reached '+cash(a.rev)+' with a '+pct(a.margin)+' net margin.':'No accounts available.'].join(' ')
@@ -28,8 +28,8 @@ function render(data){
  <h1>${esc(typeof data.company==='string'?data.company:'Unnamed company')}</h1><p>${summary}</p></div>${box}</div>
  <div class="stats">${stat('Revenue · '+(latest?'FY '+fy(latest.y):'—'),cash(a?.rev))}${stat('Net profit',cash(a?.net))}${stat('Net margin',pct(a?.margin))}</div></section>
  <section id="performance"><div class="head"><h2>Financial performance</h2><div class="switch"><button id="rev">Revenue</button><button id="net">Net profit</button></div></div>
- <div class="plot"><div><small>₹ lakh · Financial year ending March</small><div id="bars"></div></div><aside id="detail"></aside></div>
- <div class="legend">Select a year for details &nbsp; · &nbsp; — Missing &nbsp; · &nbsp; ⚠ Check unit &nbsp; · &nbsp; L = lakh, Cr = crore</div>
+ <div class="plot"><div><small>₹ lakh · Financial year ending March</small><div id="bars"></div></div><aside id="detail" aria-live="polite"></aside></div>
+ <div class="legend">Select a year for details &nbsp; · &nbsp; — Missing or unavailable &nbsp; · &nbsp; ⚠ Check unit &nbsp; · &nbsp; L = lakh, Cr = crore</div>
  ${filed.filter(t=>t.a.suspect).map(t=>`<a class="alert" href="#checks">⚠ &nbsp; FY ${fy(t.y)} reports ${cash(t.a.rev)} in revenue. The unit may be wrong. See data checks →</a>`).join('')}</section>
  <section id="story"><h2>Year by year</h2><p>Directors at last filing · ${esc(directors.join(', ')||'Unknown')}</p>
  ${years.map(({y,a,events})=>`<details><summary>FY ${fy(y)} <span>${a?(a.suspect?'Verify unit · ':'')+(a.net<0?'Loss ':'Profit ')+cash(Math.abs(a.net)):'Accounts unavailable'}</span></summary>
@@ -70,7 +70,10 @@ function render(data){
  }).join('')
  Array.from(bars.children).forEach((btn,i)=>btn.onclick=()=>{selected=years[i];draw();bars.children[i].focus({preventScroll:true})})
  const {a,y}=selected
- document.querySelector('#detail').innerHTML=`<strong>FY ${fy(y)}</strong>${a?stat('Revenue',cash(a.rev))+stat('Net profit',cash(a.net))+stat('Margin',pct(a.margin))+stat('Revenue YoY',pct(a.growth))+ref(a.i):'<p>No accounts filed in this dataset.</p>'}`
+ const previous=years.find(t=>t.y===y-1)?.a
+ const reason=a?.suspect||previous?.suspect?'Check the flagged revenue before comparing years.':
+   !previous?'No prior-year accounts available.':'Prior revenue must be positive.'
+ document.querySelector('#detail').innerHTML=`<strong>FY ${fy(y)}</strong>${a?stat('Revenue',cash(a.rev))+stat('Net profit',cash(a.net))+stat('Margin',pct(a.margin))+stat('Revenue YoY',pct(a.growth))+ref(a.i)+(a.growth==null?'<p>Growth unavailable. '+reason+'</p>':''):'<p>No accounts filed in this dataset.</p>'}`
  }
  draw();reveal()
 }
