@@ -1,0 +1,82 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#153737;font:15px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+nav,main,footer{max-width:1100px;margin:auto;padding:0 24px}
+header{background:white;border-bottom:1px solid #dbe2de}
+nav,.head,.intro,.stats,article,aside div{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{height:70px;font-size:14px;font-weight:550;gap:28px}
+nav strong{font-size:21px;letter-spacing:-1px;margin-right:auto;display:flex;align-items:center;gap:9px}
+nav i{background:#11846f;width:24px;height:24px;border-radius:14px 2px;box-shadow:inset 7px 0 #91d9af}
+a{color:#146858;text-underline-offset:4px}
+nav a,.ref,.alert{text-decoration:none}
+a:hover{text-decoration:underline}
+section{background:white;border:1px solid #dbe3df;border-radius:18px;padding:28px 32px;margin:20px 0;scroll-margin:12px}
+.hero{background:#103d3d;color:white;padding:30px 36px;background-image:radial-gradient(ellipse at top right,#205955,transparent 58%)}
+.intro svg{width:175px;flex:none}
+h1,h2,p{margin:0}
+h1{font:normal clamp(30px,3.5vw,44px)/1.13 Georgia,serif;letter-spacing:-1.3px;margin:10px 0}
+h2{font-size:23px;letter-spacing:-.8px}
+p,.legend,small,time{color:#536b68}
+p{margin:6px 0 12px}
+.hero p{color:#d5e9e4;max-width:680px;margin-bottom:0}
+small,.legend,time{font-size:13px}
+.hero small{color:#a6e5cd}
+.intro small{font-size:11px;letter-spacing:1.5px;font-weight:bold}
+.stats{border-top:1px solid #ffffff33;margin-top:22px;padding-top:16px}
+.stats div{flex:1}
+.stats b{display:block;font-size:28px;letter-spacing:-1px}
+button,summary{cursor:pointer;color:inherit;font:inherit}
+button{border:0;background:#eef4f1;padding:9px 12px;border-radius:8px}
+.switch{padding:4px;background:#eef4f1;border-radius:10px;display:flex}
+.switch button{font-size:13px;font-weight:600;padding:7px 15px}
+.switch [aria-pressed=true]{background:white;box-shadow:0 1px 5px #163c3926}
+.plot{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:26px;margin:18px 0 10px}
+#bars{display:flex;overflow-x:auto;margin-top:8px;font-variant-numeric:tabular-nums}
+#bars button{position:relative;background:transparent;flex:1;min-width:54px;height:239px;font-size:12px;padding:0;outline-offset:-2px}
+#bars button:hover,#bars [aria-pressed=true]{background:#eff7f3}
+#bars b,#bars i,#bars span,#bars u{position:absolute;left:0;width:100%}
+#bars i{height:1px;background:#cddad5}
+#bars span{bottom:4px}
+#bars u{background:#65b6a2;width:55%;left:22.5%;border-radius:5px 5px 0 0}
+#bars [aria-pressed=true] u{background:#067665}
+#bars button u.loss{background:#cb5f54;border-radius:0 0 5px 5px}
+#bars button u.warn{background:#d48d21}
+aside{background:#f2f6f3;padding:20px;border-radius:14px}
+aside div{margin:14px 0;font-size:14px}
+.ref,em{font:600 12px system-ui;background:#e2f3eb;color:#16634f;padding:5px 8px;border-radius:6px;display:inline-block;max-width:100%}
+.alert{display:block;color:#804509;background:#fff4dc;padding:13px 16px;border-radius:9px;margin-top:16px;font-size:14px}
+details{border-top:1px solid #dee6e2;padding:14px 0}
+summary{font-weight:600}
+summary span{float:right;font-weight:400;color:#536b68}
+article{margin-top:14px}
+article div{flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid div,pre{padding:16px;background:#f5f7f4;border-radius:10px;font-size:14px;min-width:0}
+pre{white-space:pre-wrap}
+footer{text-align:center;padding:16px 12px 36px;font-size:13px}
+@media(max-width:800px){
+.plot{grid-template-columns:100%;gap:12px}
+aside div{margin:6px 0}
+.intro svg{width:115px}
+nav{gap:14px}
+}
+@media(max-width:620px){
+nav,main{padding:0 12px}
+nav{height:auto;flex-wrap:wrap;gap:10px;font-size:12px;padding:12px}
+nav strong{width:100%}
+section,.hero{padding:18px 14px;margin:12px 0;border-radius:14px}
+.intro svg{display:none}
+.stats{gap:5px;align-items:start}
+.stats div:first-child{flex:1.45}
+.stats b{font-size:clamp(14px,4.3vw,22px);letter-spacing:-.5px}
+.stats small{font-size:10px;display:block;min-height:30px}
+.head,article{align-items:start;flex-direction:column;gap:8px}
+h2{font-size:20px}
+.grid{grid-template-columns:100%}
+summary span{float:none;display:block;margin-left:18px;font-size:14px}
+#bars button{min-width:0;font-size:clamp(9px,2.45vw,12px)}
+#bars:has(button:nth-child(10)) button{min-width:52px}
+aside{padding:14px}
+}
+.intro>div,article>div{min-width:0}
+#bars b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:370px){#bars button{min-width:46px;font-size:11px}}
